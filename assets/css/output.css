@@ -1962,6 +1962,50 @@ footer {
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Markazi Text";
+
+  src: url("../fonts/markazi/markazi-text-arabic-400-normal.woff2") format("woff2");
+
+  font-weight: 400;
+
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Markazi Text";
+
+  src: url("../fonts/markazi/markazi-text-arabic-600-normal.woff2") format("woff2");
+
+  font-weight: 600;
+
+  font-display: swap;
+}
+
+html[lang="fa"] .nav-logo {
+  font-family: "Markazi Text", "Vazirmatn", serif;
+  font-size: 28px;
+  line-height: 1;
+}
+
+@media (min-width: 992px) {
+  html[lang="fa"] .nav-logo {
+    font-size: 36px;
+  }
+}
+
+html[lang="fa"] .footer-logo {
+  font-family: "Markazi Text", "Vazirmatn", serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+@media (min-width: 992px) {
+  html[lang="fa"] .footer-logo {
+    font-size: 28px;
+  }
+}
+
 .lang-switch {
   direction: ltr;
   position: relative;
@@ -2008,13 +2052,16 @@ footer {
   transition-property: transform;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 350ms;
-  transition-timing-function: cubic-bezier(.34,1.56,.64,1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .lang-switch__thumb {
     transition-property: none;
   }
+}
+
+.lang-switch__thumb {
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .lang-switch__opt {
