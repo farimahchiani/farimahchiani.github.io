@@ -3,6 +3,8 @@
    (extra spaces / line breaks are ignored). */
 (() => {
   const FA = {
+
+    "Farimah Chiani": "فریماه چیانی",
     "Farimah Chiani — Frontend Developer": "فریماه چیانی — توسعه‌دهنده فرانت‌اند",
 
     "About": "درباره من", "Skills": "مهارت‌ها", "Experience": "سوابق", "Projects": "پروژه‌ها",
@@ -118,7 +120,7 @@
   let node;
   while ((node = walker.nextNode())) {
     const parent = node.parentElement;
-    if (parent.closest("script, .lang-switch, .nav-logo, .footer-logo")) continue;
+    if (parent.closest("script, .lang-switch")) continue;
     let key = norm(node.nodeValue);
     if (parent.matches(".project-type-badge") && key === "Education") key = "Education ";
     if (FA[key]) items.push({ node, en: node.nodeValue, fa: node.nodeValue.match(/^\s*/)[0] + FA[key] + node.nodeValue.match(/\s*$/)[0] });
@@ -146,7 +148,7 @@
   button.addEventListener("click", () => {
     const next = root.lang === "fa" ? "en" : "fa";
     apply(next);
-    try { localStorage.setItem("lang", next); } catch (e) {}
+    try { localStorage.setItem("lang", next); } catch (e) { }
   });
 
   apply(root.lang === "fa" ? "fa" : "en");

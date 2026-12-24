@@ -32,8 +32,10 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', 'serif'],
-        body: ['"Outfit"', 'sans-serif'],
+        display: ['"Cormorant Garamond"', '"Vazirmatn"', 'serif'],
+        body: ['"Outfit"', '"Vazirmatn"', 'sans-serif'],
+        fa: ['"Vazirmatn"', 'sans-serif'],
+        'logo-fa': ['"Markazi Text"', '"Vazirmatn"', 'serif'],
       },
       fontSize: {
         base: '16px',

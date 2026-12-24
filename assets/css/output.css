@@ -568,7 +568,7 @@ body {
   overflow-x: hidden;
   --tw-bg-opacity: 1;
   background-color: rgb(255 253 248 / var(--tw-bg-opacity, 1));
-  font-family: "Outfit", sans-serif;
+  font-family: "Outfit", "Vazirmatn", sans-serif;
   --tw-text-opacity: 1;
   color: rgb(26 21 16 / var(--tw-text-opacity, 1));
 }
@@ -607,7 +607,7 @@ nav {
 }
 
 .nav-logo {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", "Vazirmatn", serif;
   font-size: 1.25rem;
   line-height: 1.75rem;
   font-weight: 600;
@@ -800,7 +800,7 @@ nav {
 
 .hero-title {
   margin-bottom: 1.5rem;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", "Vazirmatn", serif;
   font-weight: 600;
   line-height: 1.05;
   --tw-text-opacity: 1;
@@ -901,7 +901,7 @@ nav {
 }
 
 .stat-num {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", "Vazirmatn", serif;
   font-size: 2.2rem;
   font-weight: 600;
   line-height: 1;
@@ -1048,7 +1048,7 @@ nav {
 
 .section-title {
   margin-bottom: 1.5rem;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", "Vazirmatn", serif;
   font-weight: 600;
   line-height: 1.25;
   font-size: clamp(1.8rem, 3vw, 2.8rem);
@@ -1610,7 +1610,7 @@ nav {
 
 .contact-title {
   margin-bottom: 1.25rem;
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", "Vazirmatn", serif;
   font-weight: 600;
   line-height: 1.1;
   --tw-text-opacity: 1;
@@ -1761,7 +1761,7 @@ footer {
 }
 
 .footer-logo {
-  font-family: "Cormorant Garamond", serif;
+  font-family: "Cormorant Garamond", "Vazirmatn", serif;
   font-size: 16px;
   --tw-text-opacity: 1;
   color: rgb(17 34 16 / var(--tw-text-opacity, 1));
@@ -1948,6 +1948,153 @@ footer {
     padding-left: 6rem;
     padding-right: 6rem;
   }
+}
+
+@font-face {
+  font-family: "Vazirmatn";
+
+  src: url("../fonts/vazirmatn/Vazirmatn-Variable.woff2") format("woff2");
+
+  font-weight: 100 900;
+
+  font-style: normal;
+
+  font-display: swap;
+}
+
+.lang-switch {
+  direction: ltr;
+  position: relative;
+  display: grid;
+  height: 34px;
+  width: 76px;
+  flex-shrink: 0;
+  cursor: pointer;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-radius: 9999px;
+  border-width: 1px;
+  --tw-border-opacity: 1;
+  border-color: rgb(245 232 204 / var(--tw-border-opacity, 1));
+  --tw-bg-opacity: 1;
+  background-color: rgb(253 245 230 / var(--tw-bg-opacity, 1));
+  padding: 3px;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+.lang-switch:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(168 197 160 / var(--tw-border-opacity, 1));
+  box-shadow: 0 4px 16px rgb(59 99 50 / 15%);
+}
+
+.lang-switch:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 2px;
+  outline-color: #3B6332;
+}
+
+.lang-switch__thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  height: 26px;
+  width: 34px;
+  border-radius: 9999px;
+  --tw-bg-opacity: 1;
+  background-color: rgb(59 99 50 / var(--tw-bg-opacity, 1));
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(.34,1.56,.64,1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch__thumb {
+    transition-property: none;
+  }
+}
+
+.lang-switch__opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Outfit", "Vazirmatn", sans-serif;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  --tw-text-opacity: 1;
+  color: rgb(138 122 98 / var(--tw-text-opacity, 1));
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+}
+
+.lang-switch__opt--fa {
+  font-family: "Vazirmatn", sans-serif;
+  font-size: 13px;
+}
+
+.lang-switch__opt--en,
+html[lang="fa"] .lang-switch__opt--fa {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+html[lang="fa"] .lang-switch__opt--en {
+  --tw-text-opacity: 1;
+  color: rgb(138 122 98 / var(--tw-text-opacity, 1));
+}
+
+html[lang="fa"] .lang-switch__thumb {
+  --tw-translate-x: 34px;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.nav-logo {
+  margin-inline-end: auto;
+}
+
+.nav-links {
+  margin-inline-end: 1.75rem;
+}
+
+@media (min-width: 992px) {
+  @media not all and (min-width: 1200px) {
+    .nav-links {
+      margin-inline-end: 1.25rem;
+      gap: 1.5rem;
+    }
+  }
+}
+
+.nav-hamburger {
+  margin-inline-start: 1rem;
+}
+
+html[lang="fa"] * {
+  letter-spacing: 0em !important;
+}
+
+html[lang="fa"] .hero-title {
+  line-height: 1.35;
+}
+
+html[lang="fa"] .contact-title {
+  line-height: 1.4;
+}
+
+[dir="rtl"] :is(.tag, .card-info-sub, .contact-link-val) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] :is(.card-info-sub, .contact-link-val) {
+  text-align: right;
 }
 
 /* =============================================
