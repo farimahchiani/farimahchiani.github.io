@@ -127,9 +127,20 @@
   }
   const enTitle = document.title;
 
+  const home = new URL(".", location.href).pathname;
+  document.querySelectorAll("[src], [href]").forEach(el => {
+    const attr = el.hasAttribute("src") ? "src" : "href";
+    if (!el.getAttribute(attr).startsWith("#")) el.setAttribute(attr, el[attr]);
+  });
+  function syncUrl(fa) {
+    if (location.protocol === "file:") return;
+    history.replaceState(history.state, "", home + (fa ? "fa/" : "") + location.search + location.hash);
+  }
+
   function apply(lang) {
     const fa = lang === "fa";
     root.lang = lang;
+    syncUrl(fa);
     root.dir = fa ? "rtl" : "ltr";
     items.forEach(i => { i.node.nodeValue = fa ? i.fa : i.en; });
     document.title = fa ? FA[enTitle] : enTitle;
