@@ -1,0 +1,71 @@
+/* ===== Language switch + Persian (RTL) rules. output.css is untouched ===== */
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/vazirmatn/Vazirmatn-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* --- Toggle button --- */
+nav .nav-links { margin-left: auto; }
+.lang-switch {
+  direction: ltr; position: relative; display: grid; grid-template-columns: 1fr 1fr;
+  width: 76px; height: 34px; padding: 3px; flex-shrink: 0; margin-left: 28px;
+  border: 1px solid #F5E8CC; border-radius: 999px; background: #FDF5E6;
+  cursor: pointer; transition: border-color .2s, box-shadow .2s;
+}
+.lang-switch:hover { border-color: #A8C5A0; box-shadow: 0 4px 16px rgba(59,99,50,.15); }
+.lang-switch:focus-visible { outline: 2px solid #3B6332; outline-offset: 2px; }
+.lang-switch__thumb {
+  position: absolute; top: 3px; left: 3px; width: 34px; height: 26px; border-radius: 999px;
+  background: #3B6332; transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.lang-switch__opt {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  font: 500 12px/1 "Outfit", "Vazirmatn", sans-serif; color: #8A7A62; transition: color .3s;
+}
+.lang-switch__opt:nth-child(2) { color: #fff; }
+.lang-switch__opt:nth-child(3) { font-family: "Vazirmatn", sans-serif; font-size: 13px; }
+html[lang="fa"] .lang-switch__thumb { transform: translateX(34px); }
+html[lang="fa"] .lang-switch__opt:nth-child(2) { color: #8A7A62; }
+html[lang="fa"] .lang-switch__opt:nth-child(3) { color: #fff; }
+
+@media (max-width: 991px) {
+  .lang-switch { margin-left: auto; margin-right: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-switch__thumb { transition: none; }
+}
+
+/* --- Persian typography: Latin keeps the original fonts --- */
+html[lang="fa"] body { font-family: "Outfit", "Vazirmatn", sans-serif; }
+html[lang="fa"] :is(.nav-logo, .hero-title, .section-title, .contact-title, .stat-num, .footer-logo) {
+  font-family: "Cormorant Garamond", "Vazirmatn", serif;
+}
+/* letter-spacing breaks joined Persian letters */
+html[lang="fa"] * { letter-spacing: 0 !important; }
+html[lang="fa"] .hero-title { line-height: 1.35; }
+html[lang="fa"] .contact-title { line-height: 1.4; }
+
+/* --- RTL mirroring --- */
+[dir="rtl"] nav .nav-links { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .lang-switch { margin-left: 0; margin-right: 28px; }
+[dir="rtl"] .hero-floating-card { left: auto; right: -20px; }
+[dir="rtl"] .timeline-item { padding-left: 0; padding-right: 2.5rem; }
+[dir="rtl"] .timeline-item::before { left: auto; right: 8px; }
+[dir="rtl"] .timeline-dot { left: auto; right: 0; }
+[dir="rtl"] .project-type-badge { right: auto; left: .75rem; }
+[dir="rtl"] :is(.tag, .card-info-sub, .contact-link-val) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] :is(.card-info-sub, .contact-link-val) { text-align: right; }
+
+@media (max-width: 991px) {
+  [dir="rtl"] .lang-switch { margin-right: auto; margin-left: 16px; }
+  [dir="rtl"] .hero-floating-card { left: auto; right: 1rem; }
+}
+
+/* Small laptops only: tighten menu spacing so the switch fits on one line */
+@media (min-width: 992px) and (max-width: 1199px) {
+  nav .nav-links { gap: 24px; }
+  nav .lang-switch { margin-left: 20px; }
+  [dir="rtl"] nav .lang-switch { margin-left: 0; margin-right: 20px; }
+}
